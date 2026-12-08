@@ -1,12 +1,13 @@
 import Header from './Header';
 import Footer from './Footer';
+import { Outlet } from 'react-router-dom';
 
-export function Layout({ children }) {
+export function Layout() {
   return (
     <div>
       <Header />
       <main style={{ padding: '20px', minHeight: '70vh' }}>
-        {children}
+        <Outlet />
       </main>
       <Footer />
     </div>

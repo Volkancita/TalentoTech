@@ -1,34 +1,46 @@
 import './App.css';
-import { Layout } from './components/Layout/Layout';
-import Carousel from './components/Carousel/Carousel';
+import { Routes, Route } from 'react-router-dom';
+import Layout from './components/Layout/Layout';
 import { ItemListContainer } from './components/ItemListContainer/ItemListContainer';
 import { Directorio } from './components/Directorio/Directorio';
 import { FormularioContainer } from './components/FormularioContainer/FormularioContainer';
+import ProductoDetalle from './components/ProductoDetalle/ProductoDetalle';
+import Cart from './components/Cart/Cart';
 
 function App() {
   return (
-    <Layout>
-      {/* Banner principal (Carrusel) */}
-      <div style={{ padding: '24px 20px 8px' }}>
-        <Carousel intervalo={5000} />
-      </div>
+    <Routes>
+      {/* Contenedor principal con el Layout (Header y Footer fijos) */}
+      <Route element={<Layout />}>
+        
+        {/* 1. Ruta de Inicio */}
+        <Route path="/" element={
+          <div>
+            <h2 style={{ textAlign: 'center', marginBottom: '10px' }}>¡Bienvenidos a nuestra Tienda!</h2>
+            <p style={{ textAlign: 'center', marginBottom: '20px', color: '#5f523b' }}>
+              Productos cargados dinámicamente mediante useEffect y fetch.
+            </p>
+            <ItemListContainer Mensaje="Nuestros productos destacados" />
+          </div>
+        } />
 
-      <h2 style={{ textAlign: 'center', marginTop: '24px', marginBottom: '8px' }}>
-        ¡Bienvenidos a nuestra Tienda!
-      </h2>
-      <p style={{ textAlign: 'center', marginBottom: '20px', color: 'var(--text-p, #6e5662)' }}>
-        Productos cargados dinámicamente mediante useEffect y fetch.
-      </p>
-      
-      {/* 1. Catálogo de productos (Clase 4 y 5) */}
-      <ItemListContainer Mensaje="Nuestros productos destacados" />
+        {/* 2. Ruta de Productos */}
+        <Route path="/productos" element={<ItemListContainer Mensaje="Catálogo Completo de Productos" />} />
 
-      {/* 2. Formulario para agregar productos con subida de imagen (Clase 06) */}
-      <FormularioContainer />
+        {/* 3. Ruta de Destacados (Directorio / Equipo) */}
+        <Route path="/destacados" element={<Directorio />} />
 
-      {/* 3. Directorio de contactos - Sobre Nosotros */}
-      <Directorio />
-    </Layout>
+        {/* 4. Ruta de Alta de Producto (Formulario con subida a Imgbb) */}
+        <Route path="/alta" element={<FormularioContainer />} />
+
+        {/* 5. Ruta Dinámica para el Detalle de cada Producto */}
+        <Route path="/producto/:id" element={<ProductoDetalle />} />
+
+        {/* 6. Carrito */}
+        <Route path="/carrito" element={<Cart />} />
+
+      </Route>
+    </Routes>
   );
 }
 

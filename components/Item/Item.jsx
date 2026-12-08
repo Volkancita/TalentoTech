@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import styles from './Item.module.css';
+import { useCart } from '../../context/CartContext';
 
 export function Item({ id, nombre, precio, stock, imagen }) {
   const [cantidad, setCantidad] = useState(1);
   const [esFavorito, setEsFavorito] = useState(false);
+  const { addToCart } = useCart();
 
   const incrementar = () => {
     if (cantidad < stock) setCantidad(cantidad + 1);
@@ -18,6 +20,7 @@ export function Item({ id, nombre, precio, stock, imagen }) {
   };
 
   const agregarAlCarrito = () => {
+    addToCart({ id, nombre, precio, stock, imagen }, cantidad);
     alert(`Agregaste ${cantidad} unidades de ${nombre} al carrito.`);
   };
 

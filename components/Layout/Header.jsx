@@ -1,6 +1,11 @@
 import styles from './Header.module.css';
+import { Link } from 'react-router-dom';
+import { useCart } from '../../context/CartContext';
 
 function Header() {
+  const { getCartQuantity } = useCart();
+  const totalItems = getCartQuantity();
+
   return (
     <header className={styles.header}>
       <h1>Mi E-commerce</h1>
@@ -8,7 +13,9 @@ function Header() {
         <a href="#inicio">Inicio</a>
         <a href="#productos">Productos</a>
         <a href="#contacto">Contacto</a>
-        <a href="#carrito">Carrito</a>
+        <Link to="/carrito">
+          Carrito 🛒 {totalItems > 0 && <span>{totalItems}</span>}
+        </Link>
       </nav>
     </header>
   );
