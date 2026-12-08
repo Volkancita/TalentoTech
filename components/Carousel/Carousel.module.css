@@ -1,0 +1,171 @@
+/* Contenedor principal del carrusel */
+.slice-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  height: 360px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--border, #eedce1);
+  background-color: var(--accent-bg, #f9e6ec);
+  box-shadow: 0 8px 24px rgba(202, 113, 139, 0.12);
+}
+
+/* Pista deslizante horizontal */
+.slice-carousel__pista {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Cada diapositiva */
+.slice-carousel__item {
+  position: relative;
+  min-width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.slice-carousel__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Degradado inferior para que el texto siempre se lea nítido */
+.slice-carousel__item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(74, 53, 64, 0.78) 0%,
+    rgba(74, 53, 64, 0.15) 45%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Texto descriptivo (caption) estilo etiqueta flotante */
+.slice-carousel__caption {
+  position: absolute;
+  bottom: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background-color: rgba(74, 53, 64, 0.65);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+}
+
+/* Botones de flechas anterior y siguiente */
+.slice-carousel__ctrl {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border, #eedce1);
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(4px);
+  color: var(--text-h, #4a3540);
+  font-size: 24px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(74, 53, 64, 0.15);
+  transition: all 0.2s ease;
+}
+
+.slice-carousel__ctrl:hover {
+  background-color: var(--accent, #ca718b);
+  color: #ffffff;
+  border-color: var(--accent, #ca718b);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.slice-carousel__ctrl:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.slice-carousel__ctrl--prev {
+  left: 16px;
+}
+
+.slice-carousel__ctrl--next {
+  right: 16px;
+}
+
+/* Indicadores inferiores (puntitos) */
+.slice-carousel__dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+}
+
+.slice-carousel__dots button {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.slice-carousel__dots button:hover {
+  background-color: #ffffff;
+}
+
+/* Puntito activo estirado tipo píldora en rosa acento */
+.slice-carousel__dots button.activo {
+  width: 24px;
+  background-color: var(--accent, #ca718b);
+}
+
+/* Ajustes para pantallas de celular */
+@media (max-width: 768px) {
+  .slice-carousel {
+    height: 240px;
+    border-radius: 12px;
+  }
+
+  .slice-carousel__caption {
+    font-size: 14px;
+    padding: 7px 14px;
+    bottom: 38px;
+    max-width: 85%;
+    white-space: normal;
+  }
+
+  .slice-carousel__ctrl {
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+  }
+}

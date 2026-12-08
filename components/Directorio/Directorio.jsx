@@ -31,7 +31,7 @@ export function Directorio() {
       <h3 className={styles.titulo}>Conoce a nuestro Equipo</h3>
       <p className={styles.subtitulo}>Los creadores detrás de esta tienda online</p>
 
-      {cargando && <p className={styles.estadoMensaje}>Cargando equipo...</p>}
+      {cargando && <p className={styles.estadoMensaje}>Cargando team...</p>}
       
       {error && <p className={styles.errorMensaje}>Error: {error}</p>}
 

@@ -1,15 +1,35 @@
 .subtitulo {
   text-align: center;
-  margin: 20px 0;
-  color: #2c3e50;
+  margin: 28px auto 24px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-h, #412b36);
+  position: relative;
+  padding-bottom: 12px;
+  width: fit-content;
+}
+
+/* Línea decorativa rosa debajo del subtítulo */
+.subtitulo::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--accent, #ca718b);
 }
 
 .productos {
   display: flex;
   flex-direction: row;
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
   flex-wrap: wrap;
-  gap: 20px;
-  padding: 1rem;
+  gap: 24px;
+  padding: 1.5rem 2rem 2.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
 }
