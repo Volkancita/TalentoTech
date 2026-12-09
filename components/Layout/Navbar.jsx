@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -13,10 +13,12 @@ function Navbar() {
   const { getCartQuantity } = useCart();
   const { user, loading, logout } = useAuth();
   const totalItems = getCartQuantity();
+  const navigate = useNavigate();
 
   const handleLogout = async () => {
     try {
       await logout();
+      navigate('/');
     } catch (error) {
       console.error('Error al cerrar sesión:', error);
     }
@@ -27,6 +29,7 @@ function Navbar() {
       <nav className={styles.nav} aria-label="Navegación principal">
         <Link to="/">Inicio</Link>
         <Link to="/productos">Productos</Link>
+        {!loading && user && <Link to="/perfil">Perfil</Link>}
         {!loading && user?.rol === 'admin' && <Link to="/gestion">Gestión</Link>}
         <a href="#contacto">Contacto</a>
       </nav>

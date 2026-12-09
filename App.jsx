@@ -11,6 +11,8 @@ import { ProductosNacionalesDetalle } from './components/ProductosNacionales/Pro
 import { Gestion } from './components/Gestion/Gestion';
 import Login from './components/Login/Login';
 import Registro from './components/Registro/Registro';
+import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
+import Perfil from './components/Perfil/Perfil';
 
 function App() {
   return (
@@ -36,15 +38,37 @@ function App() {
         {/* Productos nacionales cargados desde Firestore */}
         <Route path="/productos" element={<ProductosNacionales />} />
         <Route path="/productos/:id" element={<ProductosNacionalesDetalle />} />
-        <Route path="/gestion" element={<Gestion />} />
+        <Route
+          path="/gestion"
+          element={
+            <ProtectedRoute rolesPermitidos={['admin']}>
+              <Gestion />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<Registro />} />
+        <Route
+          path="/perfil"
+          element={
+            <ProtectedRoute>
+              <Perfil />
+            </ProtectedRoute>
+          }
+        />
 
         {/* 3. Ruta de Destacados (Directorio / Equipo) */}
         <Route path="/destacados" element={<Directorio />} />
 
         {/* 4. Ruta de Alta de Producto (Formulario con subida a Imgbb) */}
-        <Route path="/alta" element={<FormularioContainer />} />
+        <Route
+          path="/alta"
+          element={
+            <ProtectedRoute rolesPermitidos={['admin']}>
+              <FormularioContainer />
+            </ProtectedRoute>
+          }
+        />
 
         {/* 5. Ruta Dinámica para el Detalle de cada Producto */}
        {/* / <Route path="/producto/:id" element={<ProductoDetalle />} /> */}

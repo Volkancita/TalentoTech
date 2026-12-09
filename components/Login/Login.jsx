@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import styles from '../AuthForm.module.css';
 
@@ -59,6 +59,9 @@ function Login() {
         <button className={styles.submit} type="submit" disabled={isSubmitting}>
           {isSubmitting ? 'Ingresando...' : 'Ingresar'}
         </button>
+        <p className={styles.registerPrompt}>
+          ¿No tenés una cuenta? <Link to="/registro">Registrate aquí</Link>
+        </p>
       </form>
     </section>
   );

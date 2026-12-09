@@ -67,3 +67,16 @@
   opacity: 0.7;
   cursor: wait;
 }
+
+.registerPrompt {
+  margin: 0;
+  text-align: center;
+}
+
+.registerPrompt a {
+  color: var(--accent);
+}
+
+.registerPrompt a:hover {
+  color: var(--accent-hover);
+}
