@@ -31,6 +31,9 @@ function Navbar() {
         <Link to="/productos">Productos</Link>
         {!loading && user && <Link to="/perfil">Perfil</Link>}
         {!loading && user?.rol === 'admin' && <Link to="/gestion">Gestión</Link>}
+        {!loading && user?.rol === 'admin' && (
+          <Link to="/admin/cupones">Cupones</Link>
+        )}
         <a href="#contacto">Contacto</a>
       </nav>
       <nav className={styles.sideNav} aria-label="Acceso rápido">

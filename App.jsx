@@ -13,6 +13,7 @@ import Login from './components/Login/Login';
 import Registro from './components/Registro/Registro';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import Perfil from './components/Perfil/Perfil';
+import GestionCupones from './components/GestionCupones';
 
 function App() {
   return (
@@ -43,6 +44,14 @@ function App() {
           element={
             <ProtectedRoute rolesPermitidos={['admin']}>
               <Gestion />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/cupones"
+          element={
+            <ProtectedRoute rolesPermitidos={['admin']}>
+              <GestionCupones />
             </ProtectedRoute>
           }
         />
