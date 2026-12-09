@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 const SLIDES = [
   { img: '/carousel/banner1.jpg', texto: 'San-X' },
   { img: '/carousel/carousel3.jpg', texto: 'Keychains' },
-  { img: '/carousel/banner2.jpg', texto: 'Papelería' },
+  { img: '/carousel/banner2.jpg', texto: 'Hogar y Papelería' },
 ];
 
 /** Carrusel con autoplay hecho con useState + useEffect (sin JS de Bootstrap). */
