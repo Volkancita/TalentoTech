@@ -1,15 +1,17 @@
+// Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// Comentarios.
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
 const firebaseConfig = {
-apiKey: "AISyCelxxNBGFzW9Rb4yCdLjBMs2MDMVaXyalYU",
-authDomain: "react-c9743.firebaseapp.com",
-projectId: "react-c9743",
-storageBucket: "react-c9743.firebasestorage.app",
-messagingSenderId: "933655766258",
-appId: "1:933655766258:web:e18886a2cfeb7de0913ca7",
-measurementId: "G-9PRRX78S4R"
+  apiKey: "AIzaSyCorsj-N85I-bEfvTVzvGIO303D4BK1ioA",
+  authDomain: "rilakkumatalentotech.firebaseapp.com",
+  projectId: "rilakkumatalentotech",
+  storageBucket: "rilakkumatalentotech.firebasestorage.app",
+  messagingSenderId: "254796696439",
+  appId: "1:254796696439:web:a2b0b67f9a94a849ae2f72"
 };
+
+// Initialize Firebase
 const app = initializeApp(firebaseConfig);
-// Si agregaste Analytics verás esto además.
-const analytics = getAnalytics(app);
