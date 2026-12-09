@@ -16,14 +16,24 @@ export const CartProvider = ({ children }) => {
   const addToCart = (product, quantity) => {
     setCart((currentCart) => {
       const itemInCart = currentCart.find((item) => item.id === product.id);
+      const stock = Number(product.stock) || 0;
+      const cantidadActual = itemInCart?.quantity || 0;
+      const cantidadSolicitada = Math.max(0, Math.floor(Number(quantity) || 0));
+      const cantidadDisponible = Math.max(0, stock - cantidadActual);
+      const cantidadAAgregar = Math.min(cantidadSolicitada, cantidadDisponible);
+
+      if (cantidadAAgregar === 0) {
+        return currentCart;
+      }
+
       if (itemInCart) {
         return currentCart.map((item) =>
           item.id === product.id
-            ? { ...item, quantity: item.quantity + quantity }
+            ? { ...item, quantity: item.quantity + cantidadAAgregar }
             : item
         );
       }
-      return [...currentCart, { ...product, quantity }];
+      return [...currentCart, { ...product, quantity: cantidadAAgregar }];
     });
   };
 

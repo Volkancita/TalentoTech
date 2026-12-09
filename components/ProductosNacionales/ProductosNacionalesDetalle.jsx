@@ -73,7 +73,7 @@ export function ProductosNacionalesDetalle() {
         </>
       )}
 
-      <Link className={styles.volver} to="/productos-nacionales">
+      <Link className={styles.volver} to="/productos">
         Volver a productos
       </Link>
     </section>

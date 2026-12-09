@@ -34,7 +34,7 @@ export function Item({ id, nombre, precio, stock, imagen }) {
       {imagen && <img src={imagen} alt={nombre} className={styles.image} />}
 
       <h3 className={styles.title}>{nombre}</h3>
-      <p className={styles.price}>Precio: \${precio}</p>
+      <p className={styles.price}>Precio: ${precio}</p>
       <p className={styles.stock}>Stock disponible: {stock}</p>
       <p>En el carrito: {cantidadActual}</p>
 
