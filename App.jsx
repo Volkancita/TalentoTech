@@ -9,6 +9,7 @@ import Carousel from './components/Carousel/Carousel';
 import { ProductosNacionales } from './components/ProductosNacionales/ProductosNacionales';
 import { ProductosNacionalesDetalle } from './components/ProductosNacionales/ProductosNacionalesDetalle';
 import { Gestion } from './components/Gestion/Gestion';
+import Login from './components/Login/Login';
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
         <Route path="/productos" element={<ProductosNacionales />} />
         <Route path="/productos/:id" element={<ProductosNacionalesDetalle />} />
         <Route path="/gestion" element={<Gestion />} />
+        <Route path="/login" element={<Login />} />
 
         {/* 3. Ruta de Destacados (Directorio / Equipo) */}
         <Route path="/destacados" element={<Directorio />} />
