@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { doc, getDoc } from 'firebase/firestore';
 import { Link, useParams } from 'react-router-dom';
 import { db } from '../../firebase/config';
+import { getPrecioFinal } from '../../utils/productos';
 import styles from './ProductosNacionales.module.css';
 
 export function ProductosNacionalesDetalle() {
@@ -68,7 +69,19 @@ export function ProductosNacionalesDetalle() {
           <h1>{producto.nombre || 'Producto sin nombre'}</h1>
           {producto.categoria && <p>Categoría: {producto.categoria}</p>}
           {producto.descripcion && <p>{producto.descripcion}</p>}
-          <p>Precio: ${producto.precio}</p>
+          {Number(producto.descuentoPorcentaje) > 0 ? (
+            <>
+              <p>
+                Precio regular: <del>${producto.precio}</del>
+              </p>
+              <p>
+                Precio con descuento ({producto.descuentoPorcentaje}%): $
+                {getPrecioFinal(producto.precio, producto.descuentoPorcentaje)}
+              </p>
+            </>
+          ) : (
+            <p>Precio: ${producto.precio}</p>
+          )}
           <p>Stock: {producto.stock} unidades</p>
         </>
       )}

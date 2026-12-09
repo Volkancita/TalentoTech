@@ -33,3 +33,14 @@
   max-width: 1100px;
   margin: 0 auto;
 }
+
+.estado,
+.error {
+  margin: 16px 0;
+  padding: 20px;
+  text-align: center;
+}
+
+.error {
+  color: #c0392b;
+}

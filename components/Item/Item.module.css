@@ -74,6 +74,18 @@
   margin-bottom: 6px;
 }
 
+.precioOriginal {
+  display: block;
+  color: var(--text-p, #6e5662);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.descuento {
+  display: block;
+  font-size: 14px;
+}
+
 /* Etiqueta tipo píldora para el stock */
 .stock {
   display: inline-block;

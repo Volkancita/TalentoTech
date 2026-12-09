@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { collection, deleteDoc, doc, getDocs } from 'firebase/firestore';
 import { db } from '../../firebase/config';
 import { FormularioContainer } from '../FormularioContainer/FormularioContainer';
+import { getPrecioFinal } from '../../utils/productos';
 import styles from './Gestion.module.css';
 
 export function Gestion() {
@@ -74,6 +75,10 @@ export function Gestion() {
     setProductoEditando(null);
   };
 
+  const handleProductoCreado = (productoNuevo) => {
+    setProductos((productosActuales) => [...productosActuales, productoNuevo]);
+  };
+
   return (
     <section className={styles.container}>
       <h1 className={styles.titulo}>Gestión de Productos</h1>
@@ -81,6 +86,7 @@ export function Gestion() {
         key={productoEditando?.id ?? 'nuevo'}
         productoEditando={productoEditando}
         onEdicionGuardada={handleEdicionGuardada}
+        onProductoCreado={handleProductoCreado}
         onCancelarEdicion={() => setProductoEditando(null)}
       />
 
@@ -102,7 +108,23 @@ export function Gestion() {
           {productos.map((producto) => (
             <li className={styles.producto} key={producto.id}>
               <strong>{producto.nombre || 'Producto sin nombre'}</strong>
-              <span>Precio: ${producto.precio}</span>
+              {Number(producto.descuentoPorcentaje) > 0 ? (
+                <>
+                  <span>
+                    Precio original: <del>${producto.precio}</del>
+                  </span>
+                  <span>
+                    Precio con descuento: $
+                    {getPrecioFinal(
+                      producto.precio,
+                      producto.descuentoPorcentaje,
+                    )}
+                  </span>
+                </>
+              ) : (
+                <span>Precio: ${producto.precio}</span>
+              )}
+              <span>Descuento: {producto.descuentoPorcentaje ?? 0}%</span>
               <span>Categoría: {producto.categoria || 'Sin categoría'}</span>
               <span>Stock: {producto.stock ?? 0} unidades</span>
               <button

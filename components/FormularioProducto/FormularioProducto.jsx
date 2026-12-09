@@ -43,6 +43,22 @@ export function FormularioProducto({
       </div>
 
       <div className={styles.campo}>
+        <label htmlFor="descuentoPorcentaje">Descuento (%)</label>
+        <input
+          id="descuentoPorcentaje"
+          type="number"
+          name="descuentoPorcentaje"
+          min="0"
+          max="100"
+          step="any"
+          value={datosForm.descuentoPorcentaje}
+          onChange={manejarCambio}
+          required
+        />
+        <small>Usa 0 para no aplicar descuento.</small>
+      </div>
+
+      <div className={styles.campo}>
         <label>Stock:</label>
         <input
           type="number"

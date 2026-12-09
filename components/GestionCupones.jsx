@@ -16,7 +16,8 @@ function GestionCupones() {
   const [cargando, setCargando] = useState(true);
   const [guardando, setGuardando] = useState(false);
   const [eliminandoId, setEliminandoId] = useState(null);
-  const [error, setError] = useState('');
+  const [errorLectura, setErrorLectura] = useState('');
+  const [errorAccion, setErrorAccion] = useState('');
 
   useEffect(() => {
     const cancelarSuscripcion = onSnapshot(
@@ -28,11 +29,12 @@ function GestionCupones() {
             id: documento.id,
           })),
         );
+        setErrorLectura('');
         setCargando(false);
       },
       (err) => {
         console.error('No se pudieron cargar los cupones:', err);
-        setError('No se pudieron cargar los cupones. Inténtalo de nuevo.');
+        setErrorLectura('No se pudieron cargar los cupones. Inténtalo de nuevo.');
         setCargando(false);
       },
     );
@@ -52,12 +54,12 @@ function GestionCupones() {
       porcentajeNumerico < 0 ||
       porcentajeNumerico > 100
     ) {
-      setError('Ingresa un código y un porcentaje entre 0 y 100.');
+      setErrorAccion('Ingresa un código y un porcentaje entre 0 y 100.');
       return;
     }
 
     setGuardando(true);
-    setError('');
+    setErrorAccion('');
 
     try {
       await addDoc(collection(db, 'cupones'), {
@@ -68,7 +70,7 @@ function GestionCupones() {
       setPorcentaje('');
     } catch (err) {
       console.error('No se pudo crear el cupón:', err);
-      setError('No se pudo crear el cupón. Inténtalo de nuevo.');
+      setErrorAccion('No se pudo crear el cupón. Inténtalo de nuevo.');
     } finally {
       setGuardando(false);
     }
@@ -76,13 +78,13 @@ function GestionCupones() {
 
   const manejarEliminacion = async (id) => {
     setEliminandoId(id);
-    setError('');
+    setErrorAccion('');
 
     try {
       await deleteDoc(doc(db, 'cupones', id));
     } catch (err) {
       console.error('No se pudo eliminar el cupón:', err);
-      setError('No se pudo eliminar el cupón. Inténtalo de nuevo.');
+      setErrorAccion('No se pudo eliminar el cupón. Inténtalo de nuevo.');
     } finally {
       setEliminandoId(null);
     }
@@ -119,11 +121,22 @@ function GestionCupones() {
         </button>
       </form>
 
-      {error && <p className={styles.error} role="alert">{error}</p>}
+      {errorLectura && (
+        <p className={styles.error} role="alert">
+          {errorLectura}
+        </p>
+      )}
+      {errorAccion && (
+        <p className={styles.error} role="alert">
+          {errorAccion}
+        </p>
+      )}
 
       <h2>Cupones disponibles</h2>
       {cargando && <p role="status">Cargando cupones...</p>}
-      {!cargando && cupones.length === 0 && <p>No hay cupones registrados.</p>}
+      {!cargando && !errorLectura && cupones.length === 0 && (
+        <p>No hay cupones registrados.</p>
+      )}
 
       {cupones.length > 0 && (
         <ul className={styles.lista}>

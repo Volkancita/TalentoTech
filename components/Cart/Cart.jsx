@@ -23,6 +23,11 @@ function Cart() {
         <div key={item.id} className="cart-item">
           <h2>{item.nombre}</h2>
           <p>Cantidad: {item.quantity}</p>
+          {item.descuentoPorcentaje > 0 && (
+            <p>
+              Precio regular: <del>${item.precioOriginal}</del>
+            </p>
+          )}
           <p>Precio unitario: ${item.precio}</p>
           <p>Subtotal: ${item.precio * item.quantity}</p>
           <button onClick={() => removeItem(item.id)}>Eliminar</button>

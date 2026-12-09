@@ -2,11 +2,22 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Item.module.css';
 import { useCart } from '../../context/CartContext';
+import { getPrecioFinal } from '../../utils/productos';
 
-export function Item({ id, nombre, precio, stock, imagen, categoria, detalleLink }) {
+export function Item({
+  id,
+  nombre,
+  precio,
+  descuentoPorcentaje = 0,
+  stock,
+  imagen,
+  categoria,
+  detalleLink,
+}) {
   const [cantidad, setCantidad] = useState(1);
   const [esFavorito, setEsFavorito] = useState(false);
   const { addToCart, getCantidadActual } = useCart();
+  const precioFinal = getPrecioFinal(precio, descuentoPorcentaje);
   const cantidadActual = getCantidadActual(id);
   const stockDisponible = Math.max(0, Number(stock || 0) - cantidadActual);
   const sinStockDisponible = stockDisponible <= 0;
@@ -27,7 +38,19 @@ export function Item({ id, nombre, precio, stock, imagen, categoria, detalleLink
     if (sinStockDisponible) return;
 
     const cantidadAAgregar = Math.min(cantidad, stockDisponible);
-    addToCart({ id, nombre, precio, stock, imagen, categoria }, cantidadAAgregar);
+    addToCart(
+      {
+        id,
+        nombre,
+        precio: precioFinal,
+        precioOriginal: Number(precio),
+        descuentoPorcentaje,
+        stock,
+        imagen,
+        categoria,
+      },
+      cantidadAAgregar,
+    );
     setCantidad(1);
     alert(`Agregaste ${cantidad} unidades de ${nombre} al carrito.`);
   };
@@ -42,7 +65,15 @@ export function Item({ id, nombre, precio, stock, imagen, categoria, detalleLink
 
       <h3 className={styles.title}>{nombre}</h3>
       {categoria && <p className={styles.category}>{categoria}</p>}
-      <p className={styles.price}>Precio: ${precio}</p>
+      {Number(descuentoPorcentaje) > 0 ? (
+        <p className={styles.price}>
+          <del className={styles.precioOriginal}>${precio}</del>
+          <span>${precioFinal}</span>
+          <span className={styles.descuento}>-{descuentoPorcentaje}%</span>
+        </p>
+      ) : (
+        <p className={styles.price}>Precio: ${precio}</p>
+      )}
       <p className={styles.stock}>Stock disponible: {stock}</p>
       <p>En el carrito: {cantidadActual}</p>
 

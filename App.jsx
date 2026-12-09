@@ -6,7 +6,6 @@ import { Directorio } from './components/Directorio/Directorio';
 import Cart from './components/Cart/Cart';
 import { FormularioContainer } from './components/FormularioContainer/FormularioContainer';
 import Carousel from './components/Carousel/Carousel';
-import { ProductosNacionales } from './components/ProductosNacionales/ProductosNacionales';
 import { ProductosNacionalesDetalle } from './components/ProductosNacionales/ProductosNacionalesDetalle';
 import { Gestion } from './components/Gestion/Gestion';
 import Login from './components/Login/Login';
@@ -26,18 +25,18 @@ function App() {
           <div>
             <h2 style={{ textAlign: 'center', marginBottom: '10px' }}>¡Bienvenidos a nuestra Tienda!</h2>
             <p style={{ textAlign: 'center', marginBottom: '20px', color: '#5f523b' }}>
-              Productos cargados dinámicamente mediante useEffect y fetch.
+              Descubre nuestros productos en oferta.
             </p>
             <Carousel />
-            <ItemListContainer Mensaje="Nuestros productos destacados" />
+            <ItemListContainer Mensaje="Productos en Oferta" soloOfertas />
           </div>
         } />
 
-        {/* 2. Ruta de Productos */}
-        {/* <Route path="/productos" element={<ItemListContainer Mensaje="Catálogo Completo de Productos" />} /> */}
-
-        {/* Productos nacionales cargados desde Firestore */}
-        <Route path="/productos" element={<ProductosNacionales />} />
+        {/* 2. Catálogo completo de productos */}
+        <Route
+          path="/productos"
+          element={<ItemListContainer Mensaje="Todos los productos" />}
+        />
         <Route path="/productos/:id" element={<ProductosNacionalesDetalle />} />
         <Route
           path="/gestion"

@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import { collection, getDocs, limit, query } from 'firebase/firestore';
+import { collection, getDocs, query, where } from 'firebase/firestore';
 import { db } from '../../firebase/config';
 import { ItemList } from '../ItemList/ItemList';
 import styles from './ItemListContainer.module.css';
 
-export function ItemListContainer({ Mensaje }) {
+export function ItemListContainer({ Mensaje, soloOfertas = false }) {
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
@@ -12,10 +12,15 @@ export function ItemListContainer({ Mensaje }) {
   useEffect(() => {
     let activo = true;
 
-    async function cargarDestacados() {
+    async function cargarProductos() {
+      setCargando(true);
+      setError(null);
+
       try {
         const productosRef = collection(db, 'Productos nacionales');
-        const consulta = query(productosRef, limit(3));
+        const consulta = soloOfertas
+          ? query(productosRef, where('oferta', '==', true))
+          : query(productosRef);
         const respuesta = await getDocs(consulta);
 
         if (activo) {
@@ -28,7 +33,7 @@ export function ItemListContainer({ Mensaje }) {
           setError(
             err instanceof Error
               ? err.message
-              : 'No se pudieron cargar los productos destacados',
+              : 'No se pudieron cargar los productos',
           );
         }
       } finally {
@@ -38,27 +43,37 @@ export function ItemListContainer({ Mensaje }) {
       }
     }
 
-    cargarDestacados();
+    cargarProductos();
 
     return () => {
       activo = false;
     };
-  }, []);
+  }, [soloOfertas]);
 
   if (cargando) {
-    return <p style={{ textAlign: 'center', padding: '40px', fontSize: '18px' }}>Cargando productos, por favor espere...</p>;
+    return (
+      <p className={styles.estado} role="status" aria-live="polite">
+        Cargando productos, por favor espere...
+      </p>
+    );
   }
 
   if (error) {
-    return <p style={{ textAlign: 'center', color: 'red', padding: '40px' }}>Error: {error}</p>;
+    return (
+      <p className={styles.error} role="alert">
+        No se pudieron cargar los productos: {error}
+      </p>
+    );
   }
 
   if (productos.length === 0) {
     return (
       <div>
         <h2 className={styles.subtitulo}>{Mensaje}</h2>
-        <p style={{ textAlign: 'center', padding: '20px' }}>
-          No hay productos nacionales disponibles.
+        <p className={styles.estado} role="status">
+          {soloOfertas
+            ? 'No hay productos en oferta disponibles.'
+            : 'No hay productos disponibles.'}
         </p>
       </div>
     );

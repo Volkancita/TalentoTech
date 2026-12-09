@@ -6,11 +6,13 @@ import { db } from '../../firebase/config';
 export function FormularioContainer({
   productoEditando = null,
   onEdicionGuardada,
+  onProductoCreado,
   onCancelarEdicion,
 }) {
   const [datosForm, setDatosForm] = useState(() => ({
     nombre: productoEditando?.nombre ?? '',
     precio: productoEditando?.precio ?? '',
+    descuentoPorcentaje: productoEditando?.descuentoPorcentaje ?? 0,
     stock: productoEditando?.stock ?? '',
     categoria: productoEditando?.categoria ?? '',
   }));
@@ -37,6 +39,7 @@ export function FormularioContainer({
     const categoria = datosForm.categoria.trim();
     const precio = Number(datosForm.precio);
     const stock = Number(datosForm.stock);
+    const descuentoPorcentaje = Number(datosForm.descuentoPorcentaje);
 
     if (
       nombre.length < 3 ||
@@ -44,14 +47,18 @@ export function FormularioContainer({
       categoria.length < 3 ||
       categoria.length > 40 ||
       datosForm.precio.trim() === '' ||
+      datosForm.descuentoPorcentaje === '' ||
       datosForm.stock.trim() === '' ||
       !Number.isFinite(precio) ||
       precio <= 0 ||
+      !Number.isFinite(descuentoPorcentaje) ||
+      descuentoPorcentaje < 0 ||
+      descuentoPorcentaje > 100 ||
       !Number.isInteger(stock) ||
       stock < 0
     ) {
       alert(
-        'Complete los campos correctamente: nombre (3-80 caracteres), categoría (3-40 caracteres), precio mayor a cero y stock entero igual o mayor a cero.',
+        'Complete los campos correctamente: nombre (3-80 caracteres), categoría (3-40 caracteres), precio mayor a cero, descuento entre 0 y 100 y stock entero igual o mayor a cero.',
       );
       return;
     }
@@ -88,6 +95,10 @@ export function FormularioContainer({
         ...datosForm,
         nombre,
         categoria,
+        precio,
+        stock,
+        descuentoPorcentaje,
+        oferta: descuentoPorcentaje > 0,
         ...(imagen ? { imagen } : {}),
       };
 
@@ -102,10 +113,20 @@ export function FormularioContainer({
         });
         alert('¡Producto actualizado con éxito!');
       } else {
-        await addDoc(collection(db, 'Productos nacionales'), productoCompleto);
+        const productoRef = await addDoc(
+          collection(db, 'Productos nacionales'),
+          productoCompleto,
+        );
+        onProductoCreado?.({ ...productoCompleto, id: productoRef.id });
         alert('¡Producto guardado con éxito!');
         formulario.reset();
-        setDatosForm({ nombre: '', precio: '', stock: '', categoria: '' });
+        setDatosForm({
+          nombre: '',
+          precio: '',
+          descuentoPorcentaje: 0,
+          stock: '',
+          categoria: '',
+        });
       }
 
       setImagenFile(null);
