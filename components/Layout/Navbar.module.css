@@ -8,15 +8,25 @@
 }
 
 .nav a,
-.sideNav a {
+.sideNav a,
+.sideNavButton {
   color: white;
   text-decoration: none;
   font-weight: bold;
 }
 
 .nav a:hover,
-.sideNav a:hover {
+.sideNav a:hover,
+.sideNavButton:hover {
   color: #c64695;
+}
+
+.sideNavButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
 }
 
 .sideNav {
