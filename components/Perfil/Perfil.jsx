@@ -27,7 +27,9 @@ function Perfil() {
   return (
     <section className={styles.container}>
       <div className={styles.form}>
-        <h2>¡Hola de nuevo, {user.email}!</h2>
+        <h2>Mi Perfil</h2>
+        <p>¡Hola de nuevo, {user.email}!</p>
+        <p>Tu rol: {user.rol}</p>
         {error && <p className={styles.error} role="alert">{error}</p>}
         <button
           className={styles.submit}

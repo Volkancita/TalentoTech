@@ -30,7 +30,6 @@ function Navbar() {
         <Link to="/">Inicio</Link>
         <Link to="/productos">Productos</Link>
         {!loading && user && <Link to="/perfil">Perfil</Link>}
-        {!loading && user?.rol === 'admin' && <Link to="/gestion">Gestión</Link>}
         {!loading && user?.rol === 'admin' && (
           <Link to="/admin/cupones">Cupones</Link>
         )}
@@ -40,6 +39,9 @@ function Navbar() {
         {!loading && (user ? (
           <>
             <span className={styles.greeting}>¡Hola, {user.email}!</span>
+            {user.rol === 'admin' && (
+              <Link to="/gestion">Gestionar productos</Link>
+            )}
             <button
               className={styles.sideNavButton}
               type="button"

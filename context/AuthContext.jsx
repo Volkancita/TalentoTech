@@ -6,7 +6,7 @@ import {
   signOut,
 } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
-import { auth, db } from '../firebase/config';
+import { auth, db } from '../firebase/config.js';
 
 export const AuthContext = createContext(null);
 
@@ -36,23 +36,23 @@ export const AuthProvider = ({ children }) => {
         }
 
         try {
-          const userDocSnap = await getDoc(doc(db, 'usuarios', currentUser.uid));
+          const userRef = doc(db, 'usuarios', currentUser.uid);
+          const userSnap = await getDoc(userRef);
           if (listenerId !== activeListener) return;
 
-          const rol = userDocSnap.exists() && userDocSnap.data().rol === 'admin'
-            ? 'admin'
-            : 'user';
+          const rol = userSnap.exists() ? userSnap.data().rol : 'user';
           setUser({ ...currentUser, rol });
         } catch (error) {
           if (listenerId !== activeListener) return;
-          console.error('Error al obtener el rol del usuario:', error);
-          setUser({ ...currentUser, rol: 'user' });
+          console.error('Error al obtener el usuario:', error);
+          setUser(null);
         } finally {
           if (listenerId === activeListener) setLoading(false);
         }
       },
       (error) => {
         console.error('Error al observar el estado de autenticación:', error);
+        setUser(null);
         setLoading(false);
       }
     );
