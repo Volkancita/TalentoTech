@@ -81,3 +81,5 @@ export function FormularioContainer() {
     />
   );
 }
+
+export default FormularioContainer;

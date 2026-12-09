@@ -5,7 +5,8 @@ import { useCart } from '../../context/CartContext';
 export function Item({ id, nombre, precio, stock, imagen }) {
   const [cantidad, setCantidad] = useState(1);
   const [esFavorito, setEsFavorito] = useState(false);
-  const { addToCart } = useCart();
+  const { addToCart, getCantidadActual } = useCart();
+  const cantidadActual = getCantidadActual(id);
 
   const incrementar = () => {
     if (cantidad < stock) setCantidad(cantidad + 1);
@@ -35,6 +36,7 @@ export function Item({ id, nombre, precio, stock, imagen }) {
       <h3 className={styles.title}>{nombre}</h3>
       <p className={styles.price}>Precio: \${precio}</p>
       <p className={styles.stock}>Stock disponible: {stock}</p>
+      <p>En el carrito: {cantidadActual}</p>
 
       <div className={styles.counterContainer}>
         <button onClick={decrementar} className={styles.counterButton}>-</button>

@@ -10,7 +10,7 @@ function Header() {
     <header className={styles.header}>
       <h1>Mi E-commerce</h1>
       <nav className={styles.nav}>
-        <a href="#inicio">Inicio</a>
+        <Link to="/">Inicio</Link>
         <a href="#productos">Productos</a>
         <a href="#contacto">Contacto</a>
         <Link to="/carrito">

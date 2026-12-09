@@ -51,3 +51,5 @@ export function Directorio() {
     </section>
   );
 }
+
+export default Directorio;

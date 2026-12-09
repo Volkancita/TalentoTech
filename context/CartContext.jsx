@@ -27,6 +27,20 @@ export const CartProvider = ({ children }) => {
     });
   };
 
+  const getCantidadActual = (productId) => {
+    const item = cart.find((cartItem) => cartItem.id === productId);
+    return item ? item.quantity : 0;
+  };
+
+  const removeItem = (productId) => {
+    setCart((currentCart) =>
+      currentCart.filter((item) => item.id !== productId)
+    );
+  };
+
+  const isInCart = (productId) =>
+    cart.some((item) => item.id === productId);
+
   const clearCart = () => {
     setCart([]);
   };
@@ -39,7 +53,16 @@ export const CartProvider = ({ children }) => {
 
   return (
     <CartContext.Provider
-      value={{ cart, addToCart, clearCart, getCartQuantity, getCartTotal }}
+      value={{
+        cart,
+        addToCart,
+        getCantidadActual,
+        removeItem,
+        isInCart,
+        clearCart,
+        getCartQuantity,
+        getCartTotal,
+      }}
     >
       {children}
     </CartContext.Provider>

@@ -1,11 +1,11 @@
 import './App.css';
 import { Routes, Route } from 'react-router-dom';
-import Layout from './components/Layout/Layout';
+import { Layout } from './components/Layout/Layout';
 import { ItemListContainer } from './components/ItemListContainer/ItemListContainer';
 import { Directorio } from './components/Directorio/Directorio';
-import { FormularioContainer } from './components/FormularioContainer/FormularioContainer';
-import ProductoDetalle from './components/ProductoDetalle/ProductoDetalle';
 import Cart from './components/Cart/Cart';
+import { FormularioContainer } from './components/FormularioContainer/FormularioContainer';
+import Carousel from './components/Carousel/Carousel';
 
 function App() {
   return (
@@ -20,6 +20,7 @@ function App() {
             <p style={{ textAlign: 'center', marginBottom: '20px', color: '#5f523b' }}>
               Productos cargados dinámicamente mediante useEffect y fetch.
             </p>
+            <Carousel />
             <ItemListContainer Mensaje="Nuestros productos destacados" />
           </div>
         } />
@@ -34,7 +35,7 @@ function App() {
         <Route path="/alta" element={<FormularioContainer />} />
 
         {/* 5. Ruta Dinámica para el Detalle de cada Producto */}
-        <Route path="/producto/:id" element={<ProductoDetalle />} />
+       {/* / <Route path="/producto/:id" element={<ProductoDetalle />} /> */}
 
         {/* 6. Carrito */}
         <Route path="/carrito" element={<Cart />} />
