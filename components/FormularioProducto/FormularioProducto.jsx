@@ -20,6 +20,8 @@ export function FormularioProducto({
           type="text"
           placeholder="Ej: Lampara Rilakkuma"
           name="nombre"
+          minLength={3}
+          maxLength={80}
           value={datosForm.nombre}
           onChange={manejarCambio}
           required
@@ -32,6 +34,8 @@ export function FormularioProducto({
           type="number"
           placeholder="Ej: 95000"
           name="precio"
+          min="0.01"
+          step="any"
           value={datosForm.precio}
           onChange={manejarCambio}
           required
@@ -44,6 +48,8 @@ export function FormularioProducto({
           type="number"
           placeholder="Ej: 10"
           name="stock"
+          min="0"
+          step="1"
           value={datosForm.stock}
           onChange={manejarCambio}
           required
@@ -56,6 +62,8 @@ export function FormularioProducto({
           type="text"
           placeholder="Ej: Decoración"
           name="categoria"
+          minLength={3}
+          maxLength={40}
           value={datosForm.categoria}
           onChange={manejarCambio}
           required

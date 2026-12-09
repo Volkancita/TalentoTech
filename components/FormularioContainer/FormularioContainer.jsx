@@ -33,6 +33,28 @@ export function FormularioContainer({
   const manejarEnvio = async (evento) => {
     evento.preventDefault();
     const formulario = evento.currentTarget;
+    const nombre = datosForm.nombre.trim();
+    const categoria = datosForm.categoria.trim();
+    const precio = Number(datosForm.precio);
+    const stock = Number(datosForm.stock);
+
+    if (
+      nombre.length < 3 ||
+      nombre.length > 80 ||
+      categoria.length < 3 ||
+      categoria.length > 40 ||
+      datosForm.precio.trim() === '' ||
+      datosForm.stock.trim() === '' ||
+      !Number.isFinite(precio) ||
+      precio <= 0 ||
+      !Number.isInteger(stock) ||
+      stock < 0
+    ) {
+      alert(
+        'Complete los campos correctamente: nombre (3-80 caracteres), categoría (3-40 caracteres), precio mayor a cero y stock entero igual o mayor a cero.',
+      );
+      return;
+    }
 
     if (!productoEditando && !imagenFile) {
       alert("Por favor, selecciona una imagen para el producto.");
@@ -64,6 +86,8 @@ export function FormularioContainer({
 
       const productoCompleto = {
         ...datosForm,
+        nombre,
+        categoria,
         ...(imagen ? { imagen } : {}),
       };
 
