@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { collection, getDocs, limit, query } from 'firebase/firestore';
+import { db } from '../../firebase/config';
 import { ItemList } from '../ItemList/ItemList';
 import styles from './ItemListContainer.module.css';
 
@@ -8,22 +10,39 @@ export function ItemListContainer({ Mensaje }) {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch('/data/products.json')
-      .then((respuesta) => {
-        if (!respuesta.ok) {
-          throw new Error('No se pudo cargar la información de los productos');
+    let activo = true;
+
+    async function cargarDestacados() {
+      try {
+        const productosRef = collection(db, 'Productos nacionales');
+        const consulta = query(productosRef, limit(3));
+        const respuesta = await getDocs(consulta);
+
+        if (activo) {
+          setProductos(
+            respuesta.docs.map((doc) => ({ ...doc.data(), id: doc.id })),
+          );
         }
-        return respuesta.json();
-      })
-      .then((datos) => {
-        setProductos(datos);
-      })
-      .catch((err) => {
-        setError(err.message);
-      })
-      .finally(() => {
-        setCargando(false);
-      });
+      } catch (err) {
+        if (activo) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : 'No se pudieron cargar los productos destacados',
+          );
+        }
+      } finally {
+        if (activo) {
+          setCargando(false);
+        }
+      }
+    }
+
+    cargarDestacados();
+
+    return () => {
+      activo = false;
+    };
   }, []);
 
   if (cargando) {
@@ -32,6 +51,17 @@ export function ItemListContainer({ Mensaje }) {
 
   if (error) {
     return <p style={{ textAlign: 'center', color: 'red', padding: '40px' }}>Error: {error}</p>;
+  }
+
+  if (productos.length === 0) {
+    return (
+      <div>
+        <h2 className={styles.subtitulo}>{Mensaje}</h2>
+        <p style={{ textAlign: 'center', padding: '20px' }}>
+          No hay productos nacionales disponibles.
+        </p>
+      </div>
+    );
   }
 
   return (

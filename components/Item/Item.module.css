@@ -87,6 +87,30 @@
   margin-bottom: 12px;
 }
 
+.category {
+  display: inline-block;
+  align-self: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-p, #6e5662);
+  background-color: var(--accent-bg, #f9e6ec);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.detailLink {
+  display: block;
+  margin: 4px 0 8px;
+  color: var(--accent-hover, #a8546d);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.detailLink:hover {
+  text-decoration: underline;
+}
+
 /* Selector de cantidad estilo cápsula */
 .counterContainer {
   display: flex;
@@ -123,6 +147,11 @@
   transform: scale(0.95);
 }
 
+.counterButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
 /* Botón principal de agregar al carrito */
 .addButton {
   background-color: var(--accent, #ca718b);
@@ -146,4 +175,10 @@
 
 .addButton:active {
   transform: scale(0.98);
+}
+
+.addButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow: none;
 }

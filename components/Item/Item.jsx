@@ -1,15 +1,18 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import styles from './Item.module.css';
 import { useCart } from '../../context/CartContext';
 
-export function Item({ id, nombre, precio, stock, imagen }) {
+export function Item({ id, nombre, precio, stock, imagen, categoria, detalleLink }) {
   const [cantidad, setCantidad] = useState(1);
   const [esFavorito, setEsFavorito] = useState(false);
   const { addToCart, getCantidadActual } = useCart();
   const cantidadActual = getCantidadActual(id);
+  const stockDisponible = Math.max(0, Number(stock || 0) - cantidadActual);
+  const sinStockDisponible = stockDisponible <= 0;
 
   const incrementar = () => {
-    if (cantidad < stock) setCantidad(cantidad + 1);
+    if (cantidad < stockDisponible) setCantidad(cantidad + 1);
   };
 
   const decrementar = () => {
@@ -21,7 +24,11 @@ export function Item({ id, nombre, precio, stock, imagen }) {
   };
 
   const agregarAlCarrito = () => {
-    addToCart({ id, nombre, precio, stock, imagen }, cantidad);
+    if (sinStockDisponible) return;
+
+    const cantidadAAgregar = Math.min(cantidad, stockDisponible);
+    addToCart({ id, nombre, precio, stock, imagen, categoria }, cantidadAAgregar);
+    setCantidad(1);
     alert(`Agregaste ${cantidad} unidades de ${nombre} al carrito.`);
   };
 
@@ -34,18 +41,43 @@ export function Item({ id, nombre, precio, stock, imagen }) {
       {imagen && <img src={imagen} alt={nombre} className={styles.image} />}
 
       <h3 className={styles.title}>{nombre}</h3>
+      {categoria && <p className={styles.category}>{categoria}</p>}
       <p className={styles.price}>Precio: ${precio}</p>
       <p className={styles.stock}>Stock disponible: {stock}</p>
       <p>En el carrito: {cantidadActual}</p>
 
+      {detalleLink && (
+        <Link className={styles.detailLink} to={detalleLink}>
+          Ver detalle
+        </Link>
+      )}
+
       <div className={styles.counterContainer}>
-        <button onClick={decrementar} className={styles.counterButton}>-</button>
+        <button
+          onClick={decrementar}
+          className={styles.counterButton}
+          disabled={cantidad <= 1}
+          aria-label={`Quitar una unidad de ${nombre}`}
+        >
+          -
+        </button>
         <span style={{ fontWeight: 'bold' }}>{cantidad}</span>
-        <button onClick={incrementar} className={styles.counterButton}>+</button>
+        <button
+          onClick={incrementar}
+          className={styles.counterButton}
+          disabled={cantidad >= stockDisponible}
+          aria-label={`Agregar una unidad de ${nombre}`}
+        >
+          +
+        </button>
       </div>
 
-      <button onClick={agregarAlCarrito} className={styles.addButton}>
-        Agregar al Carrito
+      <button
+        onClick={agregarAlCarrito}
+        className={styles.addButton}
+        disabled={sinStockDisponible}
+      >
+        {sinStockDisponible ? 'Stock agotado' : 'Agregar al Carrito'}
       </button>
     </div>
   );
