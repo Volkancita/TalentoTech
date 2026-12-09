@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import styles from './Login.module.css';
+import styles from '../AuthForm.module.css';
 
 function Login() {
   const [email, setEmail] = useState('');

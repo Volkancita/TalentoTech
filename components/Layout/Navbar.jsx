@@ -44,10 +44,13 @@ function Navbar() {
             </button>
           </>
         ) : (
-          <Link to="/login" aria-label="Iniciar sesión">
-            <FontAwesomeIcon icon={faRightToBracket} aria-hidden="true" />
-            Login
-          </Link>
+          <>
+            <Link to="/login" aria-label="Iniciar sesión">
+              <FontAwesomeIcon icon={faRightToBracket} aria-hidden="true" />
+              Login
+            </Link>
+            <Link to="/registro">Registrarse</Link>
+          </>
         ))}
         <Link to="/carrito" aria-label={`Carrito${totalItems > 0 ? `, ${totalItems} productos` : ''}`}>
           <FontAwesomeIcon icon={faCartShopping} aria-hidden="true" />
