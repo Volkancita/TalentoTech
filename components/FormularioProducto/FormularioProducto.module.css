@@ -56,3 +56,17 @@
   background-color: #94a3b8;
   cursor: not-allowed;
 }
+
+.botonCancelar {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: white;
+  color: #4a5568;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.botonCancelar:disabled {
+  cursor: not-allowed;
+}

@@ -6,6 +6,7 @@ import styles from './Gestion.module.css';
 
 export function Gestion() {
   const [productos, setProductos] = useState([]);
+  const [productoEditando, setProductoEditando] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
 
@@ -64,10 +65,24 @@ export function Gestion() {
     }
   };
 
+  const handleEdicionGuardada = (productoActualizado) => {
+    setProductos((productosActuales) =>
+      productosActuales.map((producto) =>
+        producto.id === productoActualizado.id ? productoActualizado : producto,
+      ),
+    );
+    setProductoEditando(null);
+  };
+
   return (
     <section className={styles.container}>
       <h1 className={styles.titulo}>Gestión de Productos</h1>
-      <FormularioContainer />
+      <FormularioContainer
+        key={productoEditando?.id ?? 'nuevo'}
+        productoEditando={productoEditando}
+        onEdicionGuardada={handleEdicionGuardada}
+        onCancelarEdicion={() => setProductoEditando(null)}
+      />
 
       <hr className={styles.separador} />
       <h2 className={styles.subtitulo}>Lista de Productos</h2>
@@ -90,6 +105,12 @@ export function Gestion() {
               <span>Precio: ${producto.precio}</span>
               <span>Categoría: {producto.categoria || 'Sin categoría'}</span>
               <span>Stock: {producto.stock ?? 0} unidades</span>
+              <button
+                className={styles.botonEditar}
+                onClick={() => setProductoEditando(producto)}
+              >
+                Editar
+              </button>
               <button
                 className={styles.botonEliminar}
                 onClick={() => handleDelete(producto.id)}

@@ -6,11 +6,13 @@ export function FormularioProducto({
   manejarCambio, 
   manejarEnvio, 
   manejarCambioImagen, 
-  loading 
+  loading,
+  modoEdicion = false,
+  manejarCancelarEdicion,
 }) {
   return (
     <form className={styles.form} onSubmit={manejarEnvio}>
-      <h3>Agregar Nuevo Producto</h3>
+      <h3>{modoEdicion ? 'Editar Producto' : 'Agregar Nuevo Producto'}</h3>
 
       <div className={styles.campo}>
         <label>Nombre del Producto:</label>
@@ -66,8 +68,11 @@ export function FormularioProducto({
           type="file"
           accept="image/*"
           onChange={manejarCambioImagen}
-          required
+          required={!modoEdicion}
         />
+        {modoEdicion && (
+          <small>Si no seleccionas una imagen, se conservará la actual.</small>
+        )}
       </div>
 
       <button 
@@ -75,8 +80,22 @@ export function FormularioProducto({
         className={styles.boton} 
         disabled={loading}
       >
-        {loading ? 'Subiendo imagen y guardando...' : 'Guardar Producto'}
+        {loading
+          ? 'Guardando producto...'
+          : modoEdicion
+            ? 'Guardar Cambios'
+            : 'Guardar Producto'}
       </button>
+      {modoEdicion && (
+        <button
+          type="button"
+          className={styles.botonCancelar}
+          onClick={manejarCancelarEdicion}
+          disabled={loading}
+        >
+          Cancelar
+        </button>
+      )}
     </form>
   );
 }

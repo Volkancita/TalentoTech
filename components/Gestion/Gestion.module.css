@@ -30,13 +30,25 @@
   background-color: var(--bg-card);
 }
 
+.botonEditar,
 .botonEliminar {
   padding: 8px 12px;
   border: 0;
   border-radius: 6px;
   color: #fff;
-  background-color: #c0392b;
   cursor: pointer;
+}
+
+.botonEditar {
+  background-color: #3498db;
+}
+
+.botonEditar:hover {
+  background-color: #2980b9;
+}
+
+.botonEliminar {
+  background-color: #c0392b;
 }
 
 .botonEliminar:hover {
