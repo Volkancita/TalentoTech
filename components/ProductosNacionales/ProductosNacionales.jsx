@@ -42,7 +42,7 @@ export function ProductosNacionales() {
 
   return (
     <section className={styles.container}>
-      <h1 className={styles.titulo}>Productos Nacionales</h1>
+      <h1 className={styles.titulo}>Productos</h1>
 
       {cargando && <p className={styles.estado}>Cargando productos...</p>}
       {error && <p className={styles.error}>No se pudieron cargar los productos: {error}</p>}

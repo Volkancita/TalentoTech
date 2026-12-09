@@ -29,11 +29,11 @@ function App() {
         } />
 
         {/* 2. Ruta de Productos */}
-        <Route path="/productos" element={<ItemListContainer Mensaje="Catálogo Completo de Productos" />} />
+        {/* <Route path="/productos" element={<ItemListContainer Mensaje="Catálogo Completo de Productos" />} /> */}
 
         {/* Productos nacionales cargados desde Firestore */}
-        <Route path="/productos-nacionales" element={<ProductosNacionales />} />
-        <Route path="/productos-nacionales/:id" element={<ProductosNacionalesDetalle />} />
+        <Route path="/productos" element={<ProductosNacionales />} />
+        <Route path="/productos/:id" element={<ProductosNacionalesDetalle />} />
         <Route path="/gestion" element={<Gestion />} />
 
         {/* 3. Ruta de Destacados (Directorio / Equipo) */}
