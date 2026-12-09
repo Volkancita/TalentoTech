@@ -22,11 +22,19 @@
 }
 
 .sideNavButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   padding: 0;
   border: 0;
   background: none;
   font: inherit;
   cursor: pointer;
+}
+
+.greeting {
+  color: white;
+  font-weight: bold;
 }
 
 .sideNav {
