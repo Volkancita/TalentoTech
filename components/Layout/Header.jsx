@@ -11,7 +11,8 @@ function Header() {
       <h1>Mi E-commerce</h1>
       <nav className={styles.nav}>
         <Link to="/">Inicio</Link>
-        <a href="#productos">Productos</a>
+        <Link to="/productos">Productos</Link>
+        <Link to="/productos-nacionales">Productos Nacionales</Link>
         <a href="#contacto">Contacto</a>
         <Link to="/carrito">
           Carrito 🛒 {totalItems > 0 && <span>{totalItems}</span>}
