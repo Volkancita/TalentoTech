@@ -49,6 +49,18 @@ export function FormularioProducto({
       </div>
 
       <div className={styles.campo}>
+        <label>Categoría:</label>
+        <input
+          type="text"
+          placeholder="Ej: Decoración"
+          name="categoria"
+          value={datosForm.categoria}
+          onChange={manejarCambio}
+          required
+        />
+      </div>
+
+      <div className={styles.campo}>
         <label>Imagen del Producto:</label>
         <input
           type="file"

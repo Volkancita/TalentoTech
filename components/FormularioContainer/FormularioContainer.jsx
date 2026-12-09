@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
+import { addDoc, collection } from 'firebase/firestore';
 import { FormularioProducto } from '../FormularioProducto/FormularioProducto';
+import { db } from '../../firebase/config';
 
 export function FormularioContainer() {
   const [datosForm, setDatosForm] = useState({
     nombre: '',
     precio: '',
-    stock: ''
+    stock: '',
+    categoria: ''
   });
 
   const [imagenFile, setImagenFile] = useState(null);
@@ -25,6 +28,7 @@ export function FormularioContainer() {
 
   const manejarEnvio = async (evento) => {
     evento.preventDefault();
+    const formulario = evento.currentTarget;
 
     if (!imagenFile) {
       alert("Por favor, selecciona una imagen para el producto.");
@@ -52,13 +56,14 @@ export function FormularioContainer() {
 
         const productoCompleto = {
           ...datosForm,
-          urlImagen: datosImgbb.data.url
+          imagen: datosImgbb.data.url
         };
 
-        console.log('Enviando los siguientes datos COMPLETOS a la API:', productoCompleto);
-        alert('¡Producto guardado con éxito! Revisa la consola.');
-        
-        setDatosForm({ nombre: '', precio: '', stock: '' });
+        await addDoc(collection(db, 'Productos nacionales'), productoCompleto);
+
+        alert('¡Producto guardado con éxito!');
+        formulario.reset();
+        setDatosForm({ nombre: '', precio: '', stock: '', categoria: '' });
         setImagenFile(null);
       } else {
         throw new Error(datosImgbb.error?.message || 'La subida de la imagen a Imgbb falló.');

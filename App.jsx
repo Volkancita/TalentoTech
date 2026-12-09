@@ -8,6 +8,7 @@ import { FormularioContainer } from './components/FormularioContainer/Formulario
 import Carousel from './components/Carousel/Carousel';
 import { ProductosNacionales } from './components/ProductosNacionales/ProductosNacionales';
 import { ProductosNacionalesDetalle } from './components/ProductosNacionales/ProductosNacionalesDetalle';
+import { Gestion } from './components/Gestion/Gestion';
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
         {/* Productos nacionales cargados desde Firestore */}
         <Route path="/productos-nacionales" element={<ProductosNacionales />} />
         <Route path="/productos-nacionales/:id" element={<ProductosNacionalesDetalle />} />
+        <Route path="/gestion" element={<Gestion />} />
 
         {/* 3. Ruta de Destacados (Directorio / Equipo) */}
         <Route path="/destacados" element={<Directorio />} />

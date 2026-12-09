@@ -1,0 +1,48 @@
+.container {
+  padding: 24px 0;
+}
+
+.titulo,
+.subtitulo {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.separador {
+  margin: 28px 0;
+}
+
+.lista {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.producto {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--bg-card);
+}
+
+.botonEliminar {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background-color: #c0392b;
+  cursor: pointer;
+}
+
+.botonEliminar:hover {
+  background-color: #a93226;
+}
+
+.error {
+  color: #c0392b;
+}

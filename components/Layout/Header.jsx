@@ -13,6 +13,7 @@ function Header() {
         <Link to="/">Inicio</Link>
         <Link to="/productos">Productos</Link>
         <Link to="/productos-nacionales">Productos Nacionales</Link>
+        <Link to="/gestion">Gestión</Link>
         <a href="#contacto">Contacto</a>
         <Link to="/carrito">
           Carrito 🛒 {totalItems > 0 && <span>{totalItems}</span>}
