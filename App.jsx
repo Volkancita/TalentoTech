@@ -1,5 +1,5 @@
 import './App.css';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './components/Layout/Layout';
 import { ItemListContainer } from './components/ItemListContainer/ItemListContainer';
 import { Directorio } from './components/Directorio/Directorio';
@@ -65,8 +65,9 @@ function App() {
           }
         />
 
-        {/* 3. Ruta de Destacados (Directorio / Equipo) */}
-        <Route path="/destacados" element={<Directorio />} />
+        {/* 3. Ruta Nosotros (Equipo leído desde Firestore) */}
+        <Route path="/nosotros" element={<Directorio />} />
+        <Route path="/destacados" element={<Navigate to="/nosotros" replace />} />
 
         {/* 4. Ruta de Alta de Producto (Formulario con subida a Imgbb) */}
         <Route

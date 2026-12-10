@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { collection, getDocs } from 'firebase/firestore';
+import { db } from '../../firebase/config';
 import { TarjetaContacto } from '../TarjetaContacto/TarjetaContacto';
 import styles from './Directorio.module.css';
 
@@ -8,22 +10,44 @@ export function Directorio() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch('/data/nosotros.json')
-      .then((respuesta) => {
-        if (!respuesta.ok) {
-          throw new Error('No se pudo cargar la información del equipo de trabajo');
+    let activo = true;
+
+    async function cargarEquipo() {
+      setCargando(true);
+      setError(null);
+
+      try {
+        const equipoRef = collection(db, 'nosotros');
+        const respuesta = await getDocs(equipoRef);
+
+        if (activo) {
+          setNosotros(
+            respuesta.docs.map((documento) => ({
+              ...documento.data(),
+              id: documento.id,
+            })),
+          );
         }
-        return respuesta.json();
-      })
-      .then((datos) => {
-        setNosotros(datos);
-      })
-      .catch((err) => {
-        setError(err.message);
-      })
-      .finally(() => {
-        setCargando(false);
-      });
+      } catch (err) {
+        if (activo) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : 'No se pudo cargar la información del equipo de trabajo',
+          );
+        }
+      } finally {
+        if (activo) {
+          setCargando(false);
+        }
+      }
+    }
+
+    cargarEquipo();
+
+    return () => {
+      activo = false;
+    };
   }, []);
 
   return (
@@ -35,7 +59,11 @@ export function Directorio() {
       
       {error && <p className={styles.errorMensaje}>Error: {error}</p>}
 
-      {!cargando && !error && (
+      {!cargando && !error && nosotros.length === 0 && (
+        <p className={styles.estadoMensaje}>Aún no hay integrantes cargados.</p>
+      )}
+
+      {!cargando && !error && nosotros.length > 0 && (
         <div className={styles.grid}>
           {nosotros.map((persona) => (
             <TarjetaContacto

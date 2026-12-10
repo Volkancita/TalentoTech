@@ -29,6 +29,7 @@ function Navbar() {
       <nav className={styles.nav} aria-label="Navegación principal">
         <Link to="/">Inicio</Link>
         <Link to="/productos">Productos</Link>
+        <Link to="/nosotros">Nosotros</Link>
         {!loading && user && <Link to="/perfil">Perfil</Link>}
         {!loading && user?.rol === 'admin' && (
           <Link to="/admin/cupones">Cupones</Link>
@@ -57,7 +58,7 @@ function Navbar() {
               <FontAwesomeIcon icon={faRightToBracket} aria-hidden="true" />
               Login
             </Link>
-            <Link to="/registro">Registrarse</Link>
+            <Link to="/registro">Registrate</Link>
           </>
         ))}
         <Link to="/carrito" aria-label={`Carrito${totalItems > 0 ? `, ${totalItems} productos` : ''}`}>
