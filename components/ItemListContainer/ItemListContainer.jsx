@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { collection, getDocs, query, where } from 'firebase/firestore';
+import { collection, getDocs, limit, query, where } from 'firebase/firestore';
 import { db } from '../../firebase/config';
 import { ItemList } from '../ItemList/ItemList';
 import styles from './ItemListContainer.module.css';
@@ -19,7 +19,7 @@ export function ItemListContainer({ Mensaje, soloOfertas = false }) {
       try {
         const productosRef = collection(db, 'Productos nacionales');
         const consulta = soloOfertas
-          ? query(productosRef, where('oferta', '==', true))
+          ? query(productosRef, where('oferta', '==', true), limit(3))
           : query(productosRef);
         const respuesta = await getDocs(consulta);
 

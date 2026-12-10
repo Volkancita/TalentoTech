@@ -4,7 +4,7 @@ import Navbar from './Navbar';
 function Header() {
   return (
     <header className={styles.header}>
-      <h1>Mi E-commerce</h1>
+      <h1>Rilakkuma Store</h1>
       <Navbar />
     </header>
   );

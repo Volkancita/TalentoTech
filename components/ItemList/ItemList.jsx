@@ -1,8 +1,9 @@
 import { Item } from "../Item/Item";
+import styles from './ItemList.module.css';
 
 export function ItemList({ productos }) {
   return (
-    <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
+    <div className={styles.grid}>
       {productos.map(prod => (
         <Item
           key={prod.id}
