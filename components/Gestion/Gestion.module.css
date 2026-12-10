@@ -12,22 +12,69 @@
   margin: 28px 0;
 }
 
-.lista {
-  display: grid;
-  gap: 12px;
-  padding: 0;
-  list-style: none;
-}
-
-.producto {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 20px;
-  padding: 16px;
+.tablaContenedor {
+  width: 100%;
+  overflow-x: auto;
   border: 1px solid var(--border);
   border-radius: 12px;
   background-color: var(--bg-card);
+}
+
+.tabla {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabla th,
+.tabla td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabla thead {
+  background-color: var(--accent-bg);
+  color: var(--text-h);
+}
+
+.tabla thead th {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.tabla tbody tr:last-child th,
+.tabla tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabla tbody tr:hover {
+  background-color: var(--social-bg);
+}
+
+.tabla tbody th {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.precio {
+  display: grid;
+  gap: 3px;
+}
+
+.precio del {
+  color: var(--text-p);
+  font-size: 0.85rem;
+}
+
+.precio strong {
+  color: var(--accent-hover);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .botonEditar,

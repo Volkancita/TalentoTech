@@ -104,44 +104,62 @@ export function Gestion() {
       )}
 
       {!error && productos.length > 0 && (
-        <ul className={styles.lista}>
-          {productos.map((producto) => (
-            <li className={styles.producto} key={producto.id}>
-              <strong>{producto.nombre || 'Producto sin nombre'}</strong>
-              {Number(producto.descuentoPorcentaje) > 0 ? (
-                <>
-                  <span>
-                    Precio original: <del>${producto.precio}</del>
-                  </span>
-                  <span>
-                    Precio con descuento: $
-                    {getPrecioFinal(
-                      producto.precio,
-                      producto.descuentoPorcentaje,
+        <div className={styles.tablaContenedor}>
+          <table className={styles.tabla}>
+            <thead>
+              <tr>
+                <th scope="col">Producto</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Precio</th>
+                <th scope="col">Descuento</th>
+                <th scope="col">Stock</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {productos.map((producto) => (
+                <tr key={producto.id}>
+                  <th scope="row">{producto.nombre || 'Producto sin nombre'}</th>
+                  <td>{producto.categoria || 'Sin categoría'}</td>
+                  <td>
+                    {Number(producto.descuentoPorcentaje) > 0 ? (
+                      <span className={styles.precio}>
+                        <del>${producto.precio}</del>
+                        <strong>
+                          $
+                          {getPrecioFinal(
+                            producto.precio,
+                            producto.descuentoPorcentaje,
+                          )}
+                        </strong>
+                      </span>
+                    ) : (
+                      `$${producto.precio}`
                     )}
-                  </span>
-                </>
-              ) : (
-                <span>Precio: ${producto.precio}</span>
-              )}
-              <span>Descuento: {producto.descuentoPorcentaje ?? 0}%</span>
-              <span>Categoría: {producto.categoria || 'Sin categoría'}</span>
-              <span>Stock: {producto.stock ?? 0} unidades</span>
-              <button
-                className={styles.botonEditar}
-                onClick={() => setProductoEditando(producto)}
-              >
-                Editar
-              </button>
-              <button
-                className={styles.botonEliminar}
-                onClick={() => handleDelete(producto.id)}
-              >
-                Eliminar
-              </button>
-            </li>
-          ))}
-        </ul>
+                  </td>
+                  <td>{producto.descuentoPorcentaje ?? 0}%</td>
+                  <td>{producto.stock ?? 0}</td>
+                  <td>
+                    <div className={styles.acciones}>
+                      <button
+                        className={styles.botonEditar}
+                        onClick={() => setProductoEditando(producto)}
+                      >
+                        Editar
+                      </button>
+                      <button
+                        className={styles.botonEliminar}
+                        onClick={() => handleDelete(producto.id)}
+                      >
+                        Eliminar
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </section>
   );
