@@ -1,0 +1,112 @@
+.container {
+  width: min(100%, 640px);
+  margin: 0 auto;
+  padding: 24px 0 36px;
+}
+
+.container h1,
+.confirmacion h1 {
+  margin-bottom: 8px;
+  color: var(--text-h);
+  text-align: center;
+}
+
+.descripcion {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.resumen {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  list-style: none;
+}
+
+.resumen li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.resumen strong {
+  white-space: nowrap;
+}
+
+.total {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--text-h);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.metodos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.opcion,
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.opcion:hover,
+.boton:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.opcion:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+}
+
+.volver {
+  display: block;
+  width: fit-content;
+  margin: 18px auto 0;
+  color: var(--accent-hover);
+  font-weight: 600;
+}
+
+.error {
+  margin-top: 16px;
+  color: #c0392b;
+  text-align: center;
+}
+
+.confirmacion {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 56px 20px;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .metodos {
+    grid-template-columns: 1fr;
+  }
+}

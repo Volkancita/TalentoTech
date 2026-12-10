@@ -13,6 +13,7 @@ import Registro from './components/Registro/Registro';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import Perfil from './components/Perfil/Perfil';
 import GestionCupones from './components/GestionCupones';
+import Checkout from './components/Checkout/Checkout';
 
 function App() {
   return (
@@ -84,6 +85,7 @@ function App() {
 
         {/* 6. Carrito */}
         <Route path="/carrito" element={<Cart />} />
+        <Route path="/pago" element={<Checkout />} />
 
       </Route>
     </Routes>

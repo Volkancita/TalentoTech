@@ -48,6 +48,26 @@ export const CartProvider = ({ children }) => {
     );
   };
 
+  const updateQuantity = (productId, quantity) => {
+    setCart((currentCart) =>
+      currentCart.map((item) => {
+        if (item.id !== productId) {
+          return item;
+        }
+
+        const stock = Math.floor(Number(item.stock) || 0);
+        if (stock < 1) {
+          return item;
+        }
+        const cantidad = Math.floor(Number(quantity) || 1);
+        return {
+          ...item,
+          quantity: Math.min(Math.max(1, cantidad), stock),
+        };
+      }),
+    );
+  };
+
   const isInCart = (productId) =>
     cart.some((item) => item.id === productId);
 
@@ -68,6 +88,7 @@ export const CartProvider = ({ children }) => {
         addToCart,
         getCantidadActual,
         removeItem,
+        updateQuantity,
         isInCart,
         clearCart,
         getCartQuantity,
