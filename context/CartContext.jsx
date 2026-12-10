@@ -12,6 +12,7 @@ export const useCart = () => {
 
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
+  const [appliedCoupon, setAppliedCoupon] = useState(null);
 
   const addToCart = (product, quantity) => {
     setCart((currentCart) => {
@@ -73,13 +74,45 @@ export const CartProvider = ({ children }) => {
 
   const clearCart = () => {
     setCart([]);
+    setAppliedCoupon(null);
   };
 
   const getCartQuantity = () =>
     cart.reduce((total, item) => total + item.quantity, 0);
 
-  const getCartTotal = () =>
+  const getCartSubtotal = () =>
     cart.reduce((total, item) => total + item.precio * item.quantity, 0);
+
+  const getCouponDiscount = () => {
+    if (!appliedCoupon) {
+      return 0;
+    }
+
+    const productosIds = Array.isArray(appliedCoupon.productosIds)
+      ? appliedCoupon.productosIds
+      : [];
+    const porcentaje = Number(appliedCoupon.porcentaje);
+    const subtotalElegible = cart.reduce((subtotal, item) => {
+      const esOferta =
+        item.oferta === true || Number(item.descuentoPorcentaje) > 0;
+      const productoPermitido =
+        productosIds.length === 0 || productosIds.includes(item.id);
+
+      if (
+        !productoPermitido ||
+        (esOferta && appliedCoupon.aplicarEnOferta !== true)
+      ) {
+        return subtotal;
+      }
+
+      return subtotal + item.precio * item.quantity;
+    }, 0);
+
+    return Number(((subtotalElegible * porcentaje) / 100).toFixed(2));
+  };
+
+  const getCartTotal = () =>
+    Math.max(0, getCartSubtotal() - getCouponDiscount());
 
   return (
     <CartContext.Provider
@@ -91,6 +124,10 @@ export const CartProvider = ({ children }) => {
         updateQuantity,
         isInCart,
         clearCart,
+        appliedCoupon,
+        setAppliedCoupon,
+        getCartSubtotal,
+        getCouponDiscount,
         getCartQuantity,
         getCartTotal,
       }}

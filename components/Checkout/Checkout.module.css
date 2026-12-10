@@ -36,8 +36,19 @@
   white-space: nowrap;
 }
 
+.subtotal,
+.descuento {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--text-p);
+}
+
+.descuento {
+  color: #27754a;
+}
+
 .total {
-  margin-top: 6px;
+  margin-top: 2px;
   padding-top: 14px;
   border-top: 1px solid var(--border);
   color: var(--text-h);

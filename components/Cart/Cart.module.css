@@ -161,9 +161,82 @@
   font-size: 0.85rem;
 }
 
+.seccionCupon {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+}
+
+.formularioCupon > label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.entradaCupon {
+  display: flex;
+  gap: 10px;
+}
+
+.entradaCupon input {
+  min-width: 0;
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.entradaCupon button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.entradaCupon button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.errorCupon {
+  margin-top: 8px;
+  color: #c0392b;
+}
+
+.ayudaCupon {
+  margin-top: 8px;
+  color: var(--text-p);
+  font-size: 0.9rem;
+}
+
+.cuponAplicado {
+  margin-top: 10px;
+  color: #27754a;
+}
+
+.cuponAplicado button {
+  display: block;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--accent-hover);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .resumen {
   display: grid;
-  justify-items: end;
+  justify-items: stretch;
   gap: 18px;
   margin-top: 22px;
   padding: 20px;
@@ -172,9 +245,22 @@
   background: var(--social-bg);
 }
 
+.lineaResumen,
+.lineaDescuento {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--text-p);
+}
+
+.lineaDescuento {
+  color: #27754a;
+}
+
 .total {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 20px;
   color: var(--text-h);
 }

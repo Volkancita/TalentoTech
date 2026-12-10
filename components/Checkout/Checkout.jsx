@@ -17,7 +17,14 @@ const formatoPrecio = new Intl.NumberFormat('es-AR', {
 });
 
 function Checkout() {
-  const { cart, clearCart, getCartTotal } = useCart();
+  const {
+    appliedCoupon,
+    cart,
+    clearCart,
+    getCartSubtotal,
+    getCouponDiscount,
+    getCartTotal,
+  } = useCart();
   const [procesando, setProcesando] = useState(false);
   const [compraConfirmada, setCompraConfirmada] = useState(false);
   const [error, setError] = useState('');
@@ -127,6 +134,16 @@ function Checkout() {
             </strong>
           </li>
         ))}
+        <li className={styles.subtotal}>
+          <span>Subtotal</span>
+          <strong>{formatoPrecio.format(getCartSubtotal())}</strong>
+        </li>
+        {appliedCoupon && (
+          <li className={styles.descuento}>
+            <span>Descuento del cupón ({appliedCoupon.codigo})</span>
+            <strong>−{formatoPrecio.format(getCouponDiscount())}</strong>
+          </li>
+        )}
         <li className={styles.total}>
           <span>Total</span>
           <strong>{formatoPrecio.format(getCartTotal())}</strong>
